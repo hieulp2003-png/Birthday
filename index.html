@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Happy Birthday Hoài Thu 🎂</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{
+height:100vh;
+background:linear-gradient(180deg,#1c1c2b,#2b2b44);
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+.slide{
+position:absolute;
+width:90%;
+max-width:420px;
+opacity:0;
+transition:opacity 1.2s ease;
+}
+.slide.active{opacity:1}
+h1{font-size:26px;margin-bottom:12px}
+p{font-size:17px;line-height:1.6}
+
+/* chat */
+.chat{
+background:#111;
+border-radius:18px;
+padding:16px;
+}
+.bubble{
+max-width:80%;
+padding:10px 14px;
+border-radius:16px;
+margin-bottom:10px;
+font-size:15px;
+animation:fadeIn .6s ease forwards;
+opacity:0;
+}
+.left{background:#2b2b44}
+.right{
+background:#ff4d6d;
+margin-left:auto;
+}
+@keyframes fadeIn{to{opacity:1}}
+
+/* gallery */
+.gallery img{
+width:100%;
+border-radius:16px;
+margin-bottom:12px;
+}
+
+/* effects */
+.effect{
+position:absolute;
+font-size:20px;
+animation:fly 4s linear forwards;
+}
+@keyframes fly{
+from{transform:translateY(0);opacity:1}
+to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+  <h1>🎉 07 / 01 / 2003 🎉</h1>
+  <p>Một ngày rất đặc biệt…</p>
+</div>
+
+<!-- SLIDE 2 – CHAT -->
+<div class="slide">
+  <div class="chat">
+    <div class="bubble left">Ơ, nay sinh nhật à</div>
+    <div class="bubble right">Lại thêm 1 tuổi nữaa</div>
+    <div class="bubble left">nhưng năm nay làm người lớn rùi, không còn là sinh viên nữa he</div>
+    <div class="bubble right">Thoi thì không biết nói gì,Gõ mấy dòng code chúc bạn thân 9 năm sinh nhựt với toi 🎂</div>
+  </div>
+</div>
+
+<!-- SLIDE 3 – ẢNH -->
+<div class="slide">
+  <div class="gallery">
+    <img src="img1.jpg">
+    <img src="img2.jpg">
+    <img src="img3.jpg">
+  </div>
+  <p>Thời gian như chó chạy ngoài đồng ha 🐶</p>
+</div>
+
+<!-- SLIDE 4 – LỜI CHÚC -->
+<div class="slide">
+  <p>
+    Tính ra tụi mình quen nhau cũng lâu thật đó,<br>
+    gần 9 năm rồi mà vẫn còn đi cùng nhau tới bây giờ.<br>
+    Có lúc nói nhiều, có lúc chẳng nói gì,<br>
+    nhưng hễ cần là vẫn luôn có mặt.<br><br>
+
+    Chúc Thu tuổi mới vui nhiều hơn lo,<br>
+    mệt thì nhớ nghỉ, buồn thì nhớ nói.<br>
+    07/01 vẫn luôn là ngày của tụi mình 💛
+  </p>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+  <p>🎂 Chúc mừng sinh nhật thêm một lần nữa nha 💛</p>
+  <p>– From your twins –</p>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const slides=document.querySelectorAll(".slide");
+let i=0,started=false;
+
+document.body.addEventListener("click",()=>{
+  if(!started){
+    document.getElementById("music").play().catch(()=>{});
+    started=true;
+  }
+  slides[i].classList.remove("active");
+  i=(i+1)%slides.length;
+  slides[i].classList.add("active");
+});
+
+function effect(icon){
+  const e=document.createElement("div");
+  e.className="effect";
+  e.innerText=icon;
+  e.style.left=Math.random()*100+"vw";
+  e.style.top="100vh";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),4000);
+}
+setInterval(()=>effect("❤"),1200);
+</script>
+
+</body>
+</html>
