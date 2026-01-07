@@ -28,11 +28,7 @@ h1{font-size:26px;margin-bottom:12px}
 p{font-size:17px;line-height:1.6}
 
 /* chat */
-.chat{
-background:#111;
-border-radius:18px;
-padding:16px;
-}
+.chat{background:#111;border-radius:18px;padding:16px}
 .bubble{
 max-width:80%;
 padding:10px 14px;
@@ -43,10 +39,7 @@ animation:fadeIn .6s ease forwards;
 opacity:0;
 }
 .left{background:#2b2b44}
-.right{
-background:#ff4d6d;
-margin-left:auto;
-}
+.right{background:#ff4d6d;margin-left:auto}
 @keyframes fadeIn{to{opacity:1}}
 
 /* gallery */
@@ -59,12 +52,41 @@ margin-bottom:12px;
 /* effects */
 .effect{
 position:absolute;
-font-size:20px;
+font-size:22px;
 animation:fly 4s linear forwards;
 }
 @keyframes fly{
 from{transform:translateY(0);opacity:1}
 to{transform:translateY(-120vh);opacity:0}
+}
+
+/* cake */
+#cake{
+font-size:90px;
+margin:10px 0;
+cursor:not-allowed;
+opacity:.6;
+}
+#wishInput{
+margin-top:12px;
+padding:10px;
+width:100%;
+border-radius:14px;
+border:none;
+font-size:15px;
+}
+#wishBtn{
+margin-top:12px;
+padding:10px 18px;
+border:none;
+border-radius:18px;
+background:#ff4d6d;
+color:white;
+font-size:15px;
+}
+#countdown{
+font-size:36px;
+margin-top:12px;
 }
 </style>
 </head>
@@ -83,16 +105,16 @@ to{transform:translateY(-120vh);opacity:0}
     <div class="bubble left">Ơ, nay sinh nhật à</div>
     <div class="bubble right">Lại thêm 1 tuổi nữaa</div>
     <div class="bubble left">nhưng năm nay làm người lớn rùi, không còn là sinh viên nữa he</div>
-    <div class="bubble right">Thoi thì không biết nói gì,Gõ mấy dòng code chúc bạn thân 9 năm sinh nhựt với toi 🎂</div>
+    <div class="bubble right">Thoi thì không biết nói gì, gõ mấy dòng code chúc bạn thân 9 năm sinh nhựt với toi 🎂</div>
   </div>
 </div>
 
 <!-- SLIDE 3 – ẢNH -->
 <div class="slide">
   <div class="gallery">
-    <img src="img1.jpg">
-    <img src="img2.jpg">
-    <img src="img3.jpg">
+    <img src="img1.JPG">
+    <img src="img2.JPG">
+    <img src="img3.JPG">
   </div>
   <p>Thời gian như chó chạy ngoài đồng ha 🐶</p>
 </div>
@@ -111,7 +133,21 @@ to{transform:translateY(-120vh);opacity:0}
   </p>
 </div>
 
-<!-- SLIDE 5 -->
+<!-- SLIDE 5 – ƯỚC + ĐẾM NGƯỢC + THỔI NẾN -->
+<div class="slide">
+  <p id="wishText">Nhập điều ước của bạn nè ✨ (không ai thấy đâu)</p>
+
+  <input id="wishInput" type="password" placeholder="Nhập điều ước ở đây…">
+
+  <button id="wishBtn">Ước xong rồi ✨</button>
+
+  <div id="countdown"></div>
+
+  <div id="cake">🎂</div>
+  <div id="flame">🕯️🕯️🕯️</div>
+</div>
+
+<!-- SLIDE 6 – KẾT -->
 <div class="slide">
   <p>🎂 Chúc mừng sinh nhật thêm một lần nữa nha 💛</p>
   <p>– From your twins –</p>
@@ -130,11 +166,13 @@ document.body.addEventListener("click",()=>{
     document.getElementById("music").play().catch(()=>{});
     started=true;
   }
+  if(!slides[i].classList.contains("active")) return;
   slides[i].classList.remove("active");
   i=(i+1)%slides.length;
   slides[i].classList.add("active");
 });
 
+// effects
 function effect(icon){
   const e=document.createElement("div");
   e.className="effect";
@@ -145,6 +183,43 @@ function effect(icon){
   setTimeout(()=>e.remove(),4000);
 }
 setInterval(()=>effect("❤"),1200);
+
+// wish + countdown + blow
+let wished=false;
+const cake=document.getElementById("cake");
+const flame=document.getElementById("flame");
+const wishBtn=document.getElementById("wishBtn");
+const wishText=document.getElementById("wishText");
+const countdown=document.getElementById("countdown");
+const wishInput=document.getElementById("wishInput");
+
+wishBtn.addEventListener("click",()=>{
+  if(!wishInput.value) return;
+  wished=true;
+  wishInput.style.display="none";
+  wishBtn.style.display="none";
+  wishText.innerText="Giữ điều ước trong lòng nha… chuẩn bị thổi nến 🎂";
+
+  let c=3;
+  countdown.innerText=c;
+  const timer=setInterval(()=>{
+    c--;
+    if(c>0){
+      countdown.innerText=c;
+    }else{
+      clearInterval(timer);
+      countdown.innerText="✨";
+      cake.style.cursor="pointer";
+      cake.style.opacity="1";
+    }
+  },1000);
+});
+
+cake.addEventListener("click",()=>{
+  if(!wished) return;
+  flame.innerHTML="💨💨💨";
+  for(let j=0;j<14;j++) effect("🎆");
+});
 </script>
 
 </body>
